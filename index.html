@@ -353,6 +353,21 @@
     .close__meta b { font-size: .9375rem; }
     .foot__more { display: none; }
   }
+
+  /* ---- широкие экраны: контент растёт вместе с окном, чтобы в актах не было провалов ---- */
+  @media (min-width: 1800px) {
+    .v-wrap { width: min(100% - 2 * var(--v-gutter), 88rem); }
+    /* мастера: весь акт – одна колонка 92rem по центру, чтобы не было провала между текстом и портретом */
+    .mas { padding-inline: max(var(--v-gutter), calc((100vw - 92rem) / 2)); }
+    .mas__body { grid-template-columns: minmax(0, 1fr) minmax(24rem, 38rem); gap: clamp(2rem, 3vw, 4rem); align-items: center; }
+    .mas__one { max-width: 46rem; inset: 0 0 auto 0; }
+    .mas__one .v-display--lg { font-size: clamp(3rem, 1.2rem + 2.4vw, 4.2rem); }
+    .mas__one p { max-width: 50ch; font-size: 1.0625rem; }
+    .mas__facts { font-size: 1rem; }
+    .mas__copy { min-height: 26rem; }
+    .mas__fig { width: min(100%, calc((100svh - 12rem) * .75), 38rem); }
+    .mas__head .v-display--md { font-size: clamp(2.4rem, 1rem + 1.8vw, 3.4rem); }
+  }
 </style>
 </head>
 <body>
@@ -513,6 +528,8 @@
                 <ul class="mas__facts">
                   <li><b>Модельная стрижка</b><span class="v-nums">960 ₽</span></li>
                   <li><b>Бокс / полубокс</b><span class="v-nums">810 ₽</span></li>
+                  <li><b>Кроп, андеркат</b><span class="v-nums">960 ₽</span></li>
+                  <li><b>Стрижка машинкой</b><span class="v-nums">710 ₽</span></li>
                 </ul>
                 <div class="mas__cta">
                   <a class="v-btn" href="tel:+79370018111">Записаться</a>
@@ -525,6 +542,8 @@
                 <ul class="mas__facts">
                   <li><b>Оформление бороды</b><span class="v-nums">710 ₽</span></li>
                   <li><b>Наголо, опасное бритьё</b><span class="v-nums">860 ₽</span></li>
+                  <li><b>Тонирование бороды</b><span class="v-nums">1 010 ₽</span></li>
+                  <li><b>Окантовка</b><span class="v-nums">610 ₽</span></li>
                 </ul>
                 <div class="mas__cta">
                   <a class="v-btn" href="tel:+79370018111">Записаться</a>
@@ -537,6 +556,8 @@
                 <ul class="mas__facts">
                   <li><b>Окрашивание волос</b><span class="v-nums">1 310 ₽</span></li>
                   <li><b>Маска для лица</b><span class="v-nums">710 ₽</span></li>
+                  <li><b>Тонирование бороды</b><span class="v-nums">1 010 ₽</span></li>
+                  <li><b>Рисунок на голове</b><span class="v-nums">260 ₽</span></li>
                 </ul>
                 <div class="mas__cta">
                   <a class="v-btn" href="tel:+79370018111">Записаться</a>
@@ -695,6 +716,10 @@
   if (window.matchMedia('(max-width: 860px)').matches) {
     document.getElementById('top').setAttribute('data-v-span', '2.6');
     document.getElementById('mastera').setAttribute('data-v-span', '2.2');
+  }
+  // на широком мониторе акт «Мастера» короче: контента немного, и 2,4 экрана прокрутки читаются как пустота
+  if (window.matchMedia('(min-width: 1800px)').matches) {
+    document.getElementById('mastera').setAttribute('data-v-span', '1.8');
   }
   Vibe.mount(document.querySelector('.v-page'));
 
